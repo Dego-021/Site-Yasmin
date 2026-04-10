@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nossos 6 meses ❤️</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+
+  background: url('fundo.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* cards */
+.card {
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 15px;
+  max-width: 600px;
+  box-shadow: 0 0 15px rgba(255,77,109,0.4);
+}
+
+/* botões */
+button {
+  background: #ff4d6d;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff1f4b;
+  transform: scale(1.05);
+}
+
+/* motivos */
+.motivo {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.motivo.show {
+  max-height: 100px;
+  opacity: 1;
+}
+
+/* corações flutuando (efeito bolha) */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: flutuar linear forwards;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+@keyframes flutuar {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(-25vh) translateX(15px);
+  }
+  50% {
+    transform: translateY(-50vh) translateX(-15px);
+  }
+  75% {
+    transform: translateY(-75vh) translateX(10px);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-10px);
+    opacity: 0;
+  }
+}
+
+/* partículas da explosão */
+.particle {
+  position: fixed;
+  font-size: 12px;
+  pointer-events: none;
+  animation: subirParticula 1s ease-out forwards;
+}
+
+@keyframes subirParticula {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+/* surpresa */
+#surpresa {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  color: #ff4d6d;
+  animation: fade 1s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="titulo"></h1>
+
+<div class="card">
+<p id="intro"></p>
+</div>
+
+<div class="card">
+<h2>Eu amo Você</h2>
+<p>Meu bem, eu sei que o mundo parece estar desabando em cima dos nossos ombros</p>
+<p>Mas mesmo que a gente brigue ou que a gente não se entenda muito bem as vezes</p>
+<h3>Eu to com você. Pra sempre!</h3>
+</div>
+
+<div class="card">
+
+<h2>6 motivos que eu amo você</h2>
+
+<button onclick="toggleMotivo(1)">Motivo 1</button>
+<p id="m1" class="motivo">Eu amo acima de tudo a sua bondade, a forma como você não consegue digerir coisas que pra mim ja tinham sido aceitas, como você se revolta com injustiças, como você tem o dom de ser o meu pé no chão, pra eu saber quando to ou não passando dos limites</p>
+
+<button onclick="toggleMotivo(2)">Motivo 2</button>
+<p id="m2" class="motivo">Você me vê, você viu todas as minha faces e mesmo assim não foi embora, não teve medo da fera.</p>
+
+<button onclick="toggleMotivo(3)">Motivo 3</button>
+<p id="m3" class="motivo">Você é a pessoa mais forte que eu conheço, depois de tudo o que voce passou e ainda está passando, vocÊ ainda ta tentando, ta seguindo em frente.</p>
+
+<button onclick="toggleMotivo(4)">Motivo 4</button>
+<p id="m4" class="motivo">Você é absurdamente linda, é como um por do sol em meio ao mar, uma montanha com nuvens abaixo do cume nevado, como um oasis no árido deserto.</p>
+
+<button onclick="toggleMotivo(5)">Motivo 5</button>
+<p id="m5" class="motivo">Você sabe brincar, eu me sinto a vontade para fazer as minhas piadas perto de você, a gente consegue rir junto, das coisas mais bestas do mundo.</p>
+
+<button onclick="toggleMotivo(6)">Motivo 6</button>
+<p id="m6" class="motivo">Você.</p>
+
+</div>
+
+<div class="card">
+<h2>Pra você ❤️</h2>
+<p>Eu quero consumar nossa familia, que ja existe a gente só tem que alcançar ela</p>
+<p>Juntos, eu e você podemos qualquer coisa.</p>
+</div>
+
+<button onclick="mostrarSurpresa()">Clique para uma surpresa 👀</button>
+
+<script>
+// MOTIVOS
+function toggleMotivo(num) {
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById("m" + i).classList.remove("show");
+  }
+  document.getElementById("m" + num).classList.add("show");
+}
+
+// DIGITAÇÃO
+function digitar(texto, id, velocidade) {
+  let i = 0;
+  function escrever() {
+    if (i < texto.length) {
+      document.getElementById(id).innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escrever, velocidade);
+    }
+  }
+  escrever();
+}
+
+digitar("Nossos 6 meses ❤️", "titulo", 80);
+digitar("Eu sei que demorou um pouquinho… mas eu queria fazer algo especial pra gente.", "intro", 40);
+
+// CORAÇÕES FLUTUANDO
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.innerHTML = ["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random() * 100 + "vw";
+
+  const size = Math.random() * 20 + 15;
+  heart.style.fontSize = size + "px";
+
+  const duracao = Math.random() * 3 + 4;
+  heart.style.animationDuration = duracao + "s";
+
+  // clique = explosão
+  heart.addEventListener("click", (e) => {
+    explodirCoracao(e.clientX, e.clientY);
+    heart.remove();
+  });
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, duracao * 1000);
+}
+
+setInterval(criarCoracao, 400);
+
+// EXPLOSÃO
+function explodirCoracao(x, y) {
+  for (let i = 0; i < 10; i++) {
+    const part = document.createElement("div");
+    part.classList.add("particle");
+
+    part.innerHTML = ["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+    part.style.left = x + "px";
+    part.style.top = y + "px";
+
+    const offsetX = (Math.random() - 0.5) * 150 + "px";
+    const offsetY = (Math.random() - 0.5) * 150 + "px";
+
+    part.style.setProperty("--x", offsetX);
+    part.style.setProperty("--y", offsetY);
+
+    document.body.appendChild(part);
+
+    setTimeout(() => {
+      part.remove();
+    }, 1000);
+  }
+}
+
+// SURPRESA
+function mostrarSurpresa() {
+  document.getElementById("surpresa").style.display = "block";
+}
+</script>
+
+</body>
+</html>
